@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ScamShield · Message check</title>
+</head>
+<body>
+  <header class="masthead"><a href="./">Scam<span>Shield</span></a><span>Runs in your browser</span></header>
+  <main>
+    <div class="intro">
+      <h1>Check a suspicious message</h1>
+      <p>Paste a message or read an English screenshot. See the exact wording behind each warning and how to verify the request.</p>
+    </div>
+    <div class="workspace">
+      <form class="card input-card" id="check">
+        <div class="card-top"><label for="message">Message</label><button type="button" class="link" id="example">Try an example</button></div>
+        <textarea id="message" maxlength="10000" rows="9" placeholder="Paste the message here…" required></textarea>
+        <div class="upload">
+          <label for="screenshot">Read an English screenshot</label>
+          <input id="screenshot" type="file" accept="image/png,image/jpeg,image/webp">
+          <p id="ocr-status" role="status"></p>
+        </div>
+        <div class="actions">
+          <label for="language">Guidance language<select id="language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="mr">मराठी</option></select></label>
+          <button type="submit" id="submit">Check message</button>
+        </div>
+      </form>
+      <section class="card result-card" aria-labelledby="findings">
+        <h2 id="findings">Message check</h2>
+        <div id="result" aria-live="polite"><p class="empty">Your warnings and verification steps will appear here.</p></div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
